@@ -1,0 +1,20 @@
+---
+- name: 'Execute two commands on localhost'
+  hosts: web_nodes
+  become: yes
+  tasks:
+    - name: 'Execute a date command'
+      command: date
+      register: date_output
+
+    - name: 'Show date output'
+      debug:
+        var: date_output.stdout
+
+    - name: 'Task to display nameservers'
+      command: cat /etc/resolv.conf
+      register: resolv_output
+
+    - name: 'Show resolv.conf output'
+      debug:
+        var: resolv_output.stdout

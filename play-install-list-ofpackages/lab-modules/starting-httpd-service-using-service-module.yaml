@@ -1,0 +1,13 @@
+---
+- name: 'hosts'
+  hosts: all
+  gather_facts: no
+  become: yes
+  tasks:
+    - name: 'Execute a script'
+      script: '/tmp/install_script.sh'    
+
+    - name: 'Starting httpd service'
+      service:
+        name: 'httpd'
+        state: 'started'

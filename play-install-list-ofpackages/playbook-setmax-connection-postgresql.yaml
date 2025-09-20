@@ -1,0 +1,11 @@
+- hosts: all
+  tasks:
+    - name: Set max connections
+      lineinfile:
+        path: /etc/postgresql/12/main/postgresql.conf
+        line: 'max_connections = 500'
+
+    - name: Set listen addresses
+      lineinfile:
+        path: /etc/postgresql/12/main/postgresql.conf
+        line: 'listen_addresses = "*"'
